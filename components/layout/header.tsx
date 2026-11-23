@@ -23,7 +23,6 @@ export function Header() {
   useMotionValueEvent(scrollY, "change", (latest) => {
     // Step A: Programmatic Scroll Guard
     if (isAutoScrollingRef.current) {
-      setHidden(false);
       return;
     }
 
@@ -83,7 +82,14 @@ export function Header() {
     }
 
     isAutoScrollingRef.current = true;
-    setHidden(false);
+
+    // Hide header when navigating to any section; keep visible only if returning to top landing
+    if (targetId === "landing") {
+      setHidden(false);
+    } else {
+      setHidden(true);
+    }
+
     setActiveSection(targetId);
 
     // Temporarily bypass any browser smooth-scroll interception
@@ -129,6 +135,13 @@ export function Header() {
           window.history.replaceState(null, "", window.location.pathname);
         }
         setActiveSection(targetId);
+
+        // Confirm final header visibility state
+        if (targetId === "landing") {
+          setHidden(false);
+        } else {
+          setHidden(true);
+        }
       }
     };
 
@@ -309,6 +322,9 @@ export function Header() {
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
+                  setHoveredNavId(null);
+                  setHoveredElementBounds(null);
+                  setIsHeaderHovered(false);
                   handleSmoothScroll(item.id);
                 }}
                 onMouseEnter={(e) => {
