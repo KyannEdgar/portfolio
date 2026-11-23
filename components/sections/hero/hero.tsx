@@ -146,7 +146,9 @@ export function Hero() {
         if (typeof document !== "undefined") {
           document.documentElement.style.scrollBehavior = "";
         }
-        window.history.pushState(null, "", "#about");
+        if (typeof window !== "undefined" && window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
       }
     };
 

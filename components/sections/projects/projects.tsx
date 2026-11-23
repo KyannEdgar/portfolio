@@ -241,7 +241,7 @@ export function ProjectsSection() {
                     ))}
                   </div>
                   {/* Action Links (Only rendered if links exist) */}
-                  {(project.githubUrl || project.liveUrl || project.discordUrl) ? (
+                  {(project.githubUrl || project.liveUrl || project.discordUrl || project.docsUrl) ? (
                     <div className="mt-3 flex items-center gap-2 border-t border-white/10 pt-3">
                       {project.githubUrl && (
                         <a
@@ -254,6 +254,17 @@ export function ProjectsSection() {
                           <ArrowUpRight className="h-3 w-3" />
                         </a>
                       )}
+                      {project.docsUrl && (
+                        <a
+                          href={project.docsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white"
+                        >
+                          <span>Documentation</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      )}
                       {project.liveUrl && (
                         <a
                           href={project.liveUrl}
@@ -261,7 +272,7 @@ export function ProjectsSection() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-white"
                         >
-                          <span>Live Demo</span>
+                          <span>{project.liveUrlLabel || "Live Showcase"}</span>
                           <ArrowUpRight className="h-3 w-3" />
                         </a>
                       )}
@@ -565,8 +576,8 @@ export function ProjectsSection() {
                         ))}
                       </div>
 
-                      {/* Action Links Tray (GitHub, Live URL, Discord, or Proprietary Notice) */}
-                      {(activeProject.githubUrl || activeProject.liveUrl || activeProject.discordUrl) ? (
+                      {/* Action Links Tray (GitHub, Live URL, Discord, Docs, or Proprietary Notice) */}
+                      {(activeProject.githubUrl || activeProject.liveUrl || activeProject.discordUrl || activeProject.docsUrl) ? (
                         <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-white/10 pt-3">
                           {activeProject.githubUrl && (
                             <a
@@ -580,6 +591,18 @@ export function ProjectsSection() {
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </a>
                           )}
+                          {activeProject.docsUrl && (
+                            <a
+                              href={activeProject.docsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              {...bindCardAction(8)}
+                              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-white/10 hover:border-white/30 cursor-pointer"
+                            >
+                              <span>Project Documentation</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
                           {activeProject.liveUrl && (
                             <a
                               href={activeProject.liveUrl}
@@ -588,7 +611,7 @@ export function ProjectsSection() {
                               {...bindCardAction(8)}
                               className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors duration-200 hover:bg-white/10 hover:border-white/30 cursor-pointer"
                             >
-                              <span>Live Demo</span>
+                              <span>{activeProject.liveUrlLabel || "Live Showcase"}</span>
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </a>
                           )}

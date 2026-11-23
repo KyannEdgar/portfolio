@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       {/* Top Breadcrumb & Return Link */}
       <div className="mx-auto max-w-7xl px-6 md:px-12 pt-8">
         <Link
-          href="/#projects"
+          href="/"
           className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
@@ -184,7 +184,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {/* Bottom Project Navigator */}
               <div className="mt-16 flex items-center justify-between border-t border-border pt-8 font-mono text-xs uppercase tracking-wider">
                 <Link
-                  href="/#projects"
+                  href="/"
                   className="text-muted-foreground transition-colors hover:text-foreground"
                 >
                   &larr; Back to Systems

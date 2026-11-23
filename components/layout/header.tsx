@@ -124,8 +124,10 @@ export function Header() {
         if (typeof document !== "undefined") {
           document.documentElement.style.scrollBehavior = "";
         }
-        // Update URL hash without instant jumping
-        window.history.pushState(null, "", `#${targetId}`);
+        // Maintain clean production URL with no hash fragment
+        if (typeof window !== "undefined" && window.location.hash) {
+          window.history.replaceState(null, "", window.location.pathname);
+        }
         setActiveSection(targetId);
       }
     };
@@ -143,6 +145,17 @@ export function Header() {
         document.documentElement.style.scrollBehavior = "";
       }
     };
+  }, []);
+
+  // Inbound Hash Sanitizer: clean address bar immediately while preserving smooth scroll
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.location.hash) {
+      const targetId = window.location.hash.replace("#", "");
+      window.history.replaceState(null, "", window.location.pathname);
+      setTimeout(() => {
+        handleSmoothScroll(targetId);
+      }, 100);
+    }
   }, []);
 
   // Track scroll position for header frosted glass and synchronize initial visibility
@@ -259,7 +272,7 @@ export function Header() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 md:px-12">
         {/* Brand / Logo */}
         <Link
-          href="/#landing"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleSmoothScroll("landing");

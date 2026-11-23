@@ -175,6 +175,8 @@ export interface ProjectSystem {
   githubUrl?: string;
   discordUrl?: string;
   liveUrl?: string;
+  liveUrlLabel?: string;
+  docsUrl?: string;
   keyHighlights?: string[];
   pipelines?: SystemPipeline[];
   topologyLayers?: TopologyLayer[];
