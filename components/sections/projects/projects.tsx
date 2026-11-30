@@ -192,7 +192,7 @@ export function ProjectsSection() {
             badgeLabel="BUILDS // IMPLEMENTATIONS"
             number="03/"
             title="Projects & Labs"
-            subtitle="Network Infrastructure, Cloud Services & Server Management"
+            subtitle="Cloud applications, web projects, and Cisco labs"
             className="mb-3 sm:mb-4 md:mb-5 flex flex-col gap-1.5 shrink-0"
           />
 

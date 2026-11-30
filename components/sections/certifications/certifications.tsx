@@ -140,7 +140,7 @@ export function CertificationsSection() {
             badgeLabel="CREDENTIALS // INDUSTRY ATTESTATIONS"
             number="01/"
             title="Certifications"
-            subtitle="Verified Technical Credentials & Cloud Specializations"
+            subtitle="Earned credentials and exams in progress"
           />
 
           {/* Mobile Centered Workbench Container (< 1024px) */}
@@ -272,7 +272,7 @@ export function CertificationsSection() {
                       </a>
                     ) : (
                       <div className="font-mono text-[10px] text-neutral-500 uppercase tracking-wider">
-                        Roadmap Attestation
+                        In progress
                       </div>
                     )}
                     {cert.credentialUrl && (
@@ -315,7 +315,7 @@ export function CertificationsSection() {
                         }`}
                       />
                       <span className="font-mono text-xs font-bold uppercase tracking-widest text-foreground">
-                        VERIFIED ATTESTATIONS
+                        EARNED CREDENTIALS
                       </span>
                     </div>
 
@@ -410,7 +410,7 @@ export function CertificationsSection() {
                         }`}
                       />
                       <span className="font-mono text-xs font-bold uppercase tracking-widest text-foreground">
-                        PIPELINE // IN-PROGRESS
+                        IN PROGRESS
                       </span>
                     </div>
 
@@ -651,7 +651,7 @@ export function CertificationsSection() {
                         </a>
                       ) : (
                         <div className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
-                          Roadmap Attestation
+                          In progress
                         </div>
                       )}
 

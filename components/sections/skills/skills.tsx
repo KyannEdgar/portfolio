@@ -185,8 +185,8 @@ export function SkillsSection() {
             badgeIcon={<Cpu className="h-3.5 w-3.5 text-foreground" />}
             badgeLabel="TECH STACK // EXPERTISE"
             number="02/"
-            title="Skills & Tooling"
-            subtitle="Core Technologies, Operating Systems & Engineering Tools"
+            title="Technical Skills"
+            subtitle="Tools I use across projects and labs"
             className="mb-2.5 sm:mb-3 md:mb-4 flex flex-col gap-2 shrink-0"
           />
 
