@@ -57,10 +57,10 @@ export const siteConfig: SiteConfig = {
       description:
         "Built .NET APIs for an internal HR system during my internship at ABBE Technology Solutions.",
       achievements: [
-        "Set up the initial code structure for the human resources information system (HRIS).",
-        "Implemented core .NET API logic using domain-driven design.",
-        "Demoed the system to HR each week and gathered feedback on workflows.",
-        "Reviewed tasks with the development team and documented system workflows.",
+        "Initiated the initial setup and code structure for Human Resource Information System (HRIS).",
+        "Designed and implemented core API logic using .NET within a Domain-Driven Design (DDD) architecture for scalable and modular backend services.",
+        "Presented weekly progress reports and system demonstrations to the HR department to gather feedback and align project goals.",
+        "Collaborated with the internal development team during sync meetings to review tasks, update sprint goals, and document system workflows.",
       ],
       skills: [
         ".NET",
@@ -80,9 +80,9 @@ export const siteConfig: SiteConfig = {
       description:
         "Tested apps on phones, tablets, and desktops and documented bugs so developers could reproduce them.",
       achievements: [
-        "Ran test cases to find broken features and interface issues.",
-        "Checked whether apps stayed stable and layouts worked across devices and operating systems.",
-        "Filed bug reports with steps to reproduce, screenshots, and device logs.",
+        "Executed test cases across different applications to detect functional errors and interface anomalies.",
+        "Tested app stability and layout compatibility across multiple mobile devices, tablets, and operating systems.",
+        "Prepared detailed bug reports including step-by-step reproduction instructions, screenshots, and device log files.",
       ],
       skills: [
         "QA Testing",
