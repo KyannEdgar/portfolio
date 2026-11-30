@@ -1,11 +1,12 @@
 "use client";
 
-import * as React from "react";
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useDesktopMotion } from "@/lib/desktop-motion";
 
-const TOTAL_DURATION_MS = 3600; // 3.6 seconds smooth progress
-const HOLD_AT_100_MS = 250;     // 250ms hold at 100%
+const TOTAL_DURATION_MS = 3600;
+const HOLD_AT_100_MS = 250;
+const INTRO_SEEN_KEY = "portfolio_intro_seen";
 
 const PHASES = [
   { threshold: 0, text: "INITIALIZING CORE RUNTIMES" },
@@ -14,103 +15,121 @@ const PHASES = [
   { threshold: 92, text: "SYSTEM ARCHITECTURE READY" },
 ];
 
-// Smooth cubic easing for silky progress
-const easeInOutCubic = (t: number): number =>
-  t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function easeInOutCubic(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 
 export function Preloader() {
-  const [isVisible, setIsVisible] = useState(true);
-  const [isContentDissolving, setIsContentDissolving] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [phaseText, setPhaseText] = useState(PHASES[0].text);
-  const [mounted, setMounted] = useState(false);
-
-  const animFrameRef = useRef<number | null>(null);
-  const startTimeRef = useRef<number | null>(null);
-
-  // Trigger smooth curtain exit
-  const triggerExit = useCallback(() => {
-    setIsContentDissolving(true);
-    setTimeout(() => {
-      setIsVisible(false);
-    }, 280);
-  }, []);
-
-  // Final cleanup once curtain exit animation completes
-  const handleExitComplete = useCallback(() => {
-    if (typeof window !== "undefined") {
-      sessionStorage.setItem("portfolio_intro_seen", "true");
-      document.body.style.overflow = "";
-    }
-  }, []);
+  const desktopMotion = useDesktopMotion();
+  const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    if (!desktopMotion) return;
 
-    // If already seen in this session, dismiss immediately
-    const hasSeen = sessionStorage.getItem("portfolio_intro_seen");
-    if (hasSeen === "true") {
-      setIsVisible(false);
-      return;
+    try {
+      setShowIntro(sessionStorage.getItem(INTRO_SEEN_KEY) !== "true");
+    } catch {
+      // Storage can be disabled. Leave the page immediately usable.
+      setShowIntro(false);
     }
+  }, [desktopMotion]);
 
-    // Lock body scroll while preloader is active
+  function finishIntro() {
+    setShowIntro(false);
+    try {
+      sessionStorage.setItem(INTRO_SEEN_KEY, "true");
+    } catch {
+      // Dismissing the intro and restoring scroll do not depend on storage.
+    }
+  }
+
+  return desktopMotion && showIntro ? <Intro onFinish={finishIntro} /> : null;
+}
+
+function Intro({ onFinish }: { onFinish: () => void }) {
+  const [isVisible, setIsVisible] = useState(true);
+  const [isContentDissolving, setIsContentDissolving] = useState(false);
+  const railRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLSpanElement>(null);
+  const phaseRef = useRef<HTMLSpanElement>(null);
+  const skipRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    const counter = counterRef.current;
+    const phase = phaseRef.current;
+    if (!rail || !counter || !phase) return;
+
+    const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    // Continuous requestAnimationFrame counter over 3.6 seconds
-    const animateLoop = (timestamp: number) => {
-      if (!startTimeRef.current) startTimeRef.current = timestamp;
-      const elapsed = timestamp - startTimeRef.current;
-      const rawFraction = Math.min(elapsed / TOTAL_DURATION_MS, 1);
-      const easedFraction = easeInOutCubic(rawFraction);
-      const currentPercent = Math.min(Math.floor(easedFraction * 100), 100);
+    let frameId = 0;
+    let timeoutId = 0;
+    let startTime: number | undefined;
+    let previousPercent = 0;
+    let phaseIndex = 0;
+    let exiting = false;
 
-      setProgress(currentPercent);
+    const updateProgress = (progress: number) => {
+      rail.style.transform = `scaleX(${progress})`;
+      const percent = Math.floor(progress * 100);
+      if (percent === previousPercent) return;
 
-      const activePhase = [...PHASES]
-        .reverse()
-        .find((p) => currentPercent >= p.threshold);
-      if (activePhase) {
-        setPhaseText(activePhase.text);
+      counter.textContent = `[ ${String(percent).padStart(3, "0")}% ]`;
+      previousPercent = percent;
+      const nextPhase = PHASES.findLastIndex(({ threshold }) => percent >= threshold);
+      if (nextPhase !== phaseIndex) {
+        phase.textContent = PHASES[nextPhase].text;
+        phaseIndex = nextPhase;
       }
+    };
 
-      if (rawFraction < 1) {
-        animFrameRef.current = requestAnimationFrame(animateLoop);
+    function beginExit() {
+      if (exiting) return;
+      exiting = true;
+      cancelAnimationFrame(frameId);
+      window.clearTimeout(timeoutId);
+      window.removeEventListener("keydown", handleKeyDown);
+      skipRef.current = null;
+      updateProgress(1);
+      setIsContentDissolving(true);
+      timeoutId = window.setTimeout(() => setIsVisible(false), 280);
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" || event.key === " " || event.key === "Enter") {
+        event.preventDefault();
+        beginExit();
+      }
+    }
+
+    function animateLoop(timestamp: number) {
+      startTime ??= timestamp;
+      const fraction = Math.min((timestamp - startTime) / TOTAL_DURATION_MS, 1);
+      updateProgress(easeInOutCubic(fraction));
+
+      if (fraction < 1) {
+        frameId = requestAnimationFrame(animateLoop);
       } else {
-        setProgress(100);
-        setTimeout(() => {
-          triggerExit();
-        }, HOLD_AT_100_MS);
+        timeoutId = window.setTimeout(beginExit, HOLD_AT_100_MS);
       }
-    };
+    }
 
-    animFrameRef.current = requestAnimationFrame(animateLoop);
-
-    // Skip handler (click, Space, Esc, Enter)
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
-        if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-        setProgress(100);
-        triggerExit();
-      }
-    };
-
+    skipRef.current = beginExit;
+    frameId = requestAnimationFrame(animateLoop);
     window.addEventListener("keydown", handleKeyDown);
 
     return () => {
-      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
+      cancelAnimationFrame(frameId);
+      window.clearTimeout(timeoutId);
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = originalOverflow;
+      skipRef.current = null;
     };
-  }, [triggerExit]);
-
-  // CRITICAL FIX: Only check mounted! Never return null on !isVisible, or AnimatePresence cannot animate!
-  if (!mounted) {
-    return null;
-  }
+  }, []);
 
   return (
-    <AnimatePresence onExitComplete={handleExitComplete}>
+    <AnimatePresence onExitComplete={onFinish}>
       {isVisible && (
         <motion.div
           key="preloader-curtain"
@@ -122,11 +141,7 @@ export function Preloader() {
               ease: [0.76, 0, 0.24, 1], // Cinematic acceleration & smooth deceleration
             },
           }}
-          onClick={() => {
-            if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-            setProgress(100);
-            triggerExit();
-          }}
+          onClick={() => skipRef.current?.()}
           className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#050507] text-white p-6 sm:p-10 md:p-14 select-none cursor-pointer overflow-hidden will-change-transform"
           title="Click to skip"
         >
@@ -173,18 +188,19 @@ export function Preloader() {
               <div className="mt-8 sm:mt-10 w-full max-w-md">
                 <div className="h-[2px] w-full bg-white/10 relative overflow-hidden rounded-full">
                   <div
-                    className="h-full bg-white transition-[width] duration-75 ease-linear"
-                    style={{ width: `${progress}%` }}
+                    ref={railRef}
+                    className="h-full origin-left bg-white"
+                    style={{ transform: "scaleX(0)" }}
                   />
                 </div>
 
                 {/* Counter & Status Display */}
                 <div className="mt-4 flex items-center justify-between font-mono text-xs sm:text-sm">
-                  <span className="text-neutral-400 tracking-wider text-[11px] uppercase">
-                    {phaseText}
+                  <span ref={phaseRef} className="text-neutral-400 tracking-wider text-[11px] uppercase">
+                    {PHASES[0].text}
                   </span>
-                  <span className="font-semibold text-white tabular-nums tracking-tight">
-                    [ {String(progress).padStart(3, "0")}% ]
+                  <span ref={counterRef} className="font-semibold text-white tabular-nums tracking-tight">
+                    [ 000% ]
                   </span>
                 </div>
               </div>
