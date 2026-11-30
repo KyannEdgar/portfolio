@@ -154,7 +154,7 @@ export function Footer() {
                 Cloud Systems &amp; Network Infrastructure
               </p>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground max-w-sm">
-                Building foundational expertise in cloud infrastructure and enterprise networking. Actively learning and pursuing industry certifications with a commitment to continuous technical mastery.
+                I'm an IT graduate focused on cloud infrastructure and networking. I build projects on AWS and practice routing and switching in Cisco labs.
               </p>
             </div>
 
@@ -169,7 +169,7 @@ export function Footer() {
           {/* Column 2: Index Navigation (4 Cols) */}
           <div className="md:col-span-4 flex flex-col">
             <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
-              INDEX NAVIGATION
+              SECTIONS
             </h3>
             <nav className="flex flex-col space-y-2.5">
               {siteConfig.navigation.map((item) => (
@@ -204,7 +204,7 @@ export function Footer() {
           {/* Column 3: Direct Channels & Connect (3 Cols) */}
           <div className="md:col-span-3 flex flex-col">
             <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
-              DIRECT CHANNELS
+              CONTACT
             </h3>
             <div className="flex flex-col space-y-2.5">
               {siteConfig.socials.map((social) => {

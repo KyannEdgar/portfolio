@@ -14,7 +14,7 @@ export default function NotFound() {
       </h1>
 
       <p className="max-w-md font-mono text-xs sm:text-sm text-muted-foreground uppercase tracking-wider mb-8">
-        The requested routing node or architectural resource could not be resolved.
+        The page you requested could not be found.
       </p>
 
       <Link

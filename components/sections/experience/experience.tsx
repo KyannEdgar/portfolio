@@ -89,7 +89,7 @@ function WebDevArchitectureArt() {
       <div className="mt-2 rounded border border-white/10 bg-black/60 px-3 py-1.5 font-mono text-[10px] text-neutral-400 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-white/80 animate-pulse" />
-          <span className="font-semibold text-neutral-200">ARCHITECTURE // DOMAIN-DRIVEN DESIGN</span>
+          <span className="font-semibold text-neutral-200">DOMAIN-DRIVEN DESIGN</span>
         </div>
         <div className="text-[9px] text-neutral-500 mt-0.5">RESTful_API &bull; .NET_CORE &bull; HRIS_SERVICES</div>
       </div>
@@ -182,7 +182,7 @@ function QATestMatrixArt() {
       <div className="mt-2 rounded border border-white/10 bg-black/60 px-3 py-1.5 font-mono text-[10px] text-neutral-400 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 rounded-full bg-white/80 animate-pulse" />
-          <span className="font-semibold text-neutral-200">VALIDATION // CROSS-DEVICE MATRIX</span>
+          <span className="font-semibold text-neutral-200">CROSS-DEVICE TESTING</span>
         </div>
         <div className="text-[9px] text-neutral-500 mt-0.5">TEST_CASES &bull; LOG_ANALYSIS &bull; REGRESSION_QA</div>
       </div>
@@ -427,7 +427,7 @@ export function ExperienceSection() {
             badgeLabel="CAREER // TIMELINE"
             number="04/"
             title="Experience"
-            subtitle="Professional & Technical Experience"
+            subtitle="Internship and freelance testing"
             className="mb-3 sm:mb-4 md:mb-6 flex flex-col gap-2 md:gap-3 shrink-0"
           />
         </div>

@@ -4,11 +4,11 @@ import { SKILLS_DATA, SKILLS_MARQUEE_ITEMS } from "./skills-config";
 export const siteConfig: SiteConfig = {
   name: "Kian Abustan",
   author: "Kian Abustan",
-  role: "Principal Infrastructure & Security Architect",
+  role: "Aspiring Network and Cloud Engineer",
   title: "Infrastructure & Cloud Engineering Portfolio",
   description:
-    "High-throughput multi-cloud architectures, resilient zero-trust networking, eBPF-driven telemetry, and post-quantum cryptographic systems.",
-  location: "Distributed // Global Anycast",
+    "Kian Abustan's portfolio of cloud, networking, and software projects, including AWS monitoring tools, Cisco networking labs, and .NET API work.",
+  location: "Philippines",
   navigation: [
     { id: "certifications", number: "01", label: "Certifications", href: "#certifications" },
     { id: "skills", number: "02", label: "Skills", href: "#skills" },
@@ -55,12 +55,12 @@ export const siteConfig: SiteConfig = {
       company: "ABBE Technology Solutions Inc.",
       location: "Makati City, Philippines",
       description:
-        "Initiated code architecture and backend API services for an enterprise Human Resource Information System (HRIS) utilizing .NET within a Domain-Driven Design (DDD) framework.",
+        "Built .NET APIs for an internal HR system during my internship at ABBE Technology Solutions.",
       achievements: [
-        "Initiated the initial setup and code structure for Human Resource Information System (HRIS).",
-        "Designed and implemented core API logic using .NET within a Domain-Driven Design (DDD) architecture for scalable and modular backend services.",
-        "Presented weekly progress reports and system demonstrations to the HR department to gather feedback and align project goals.",
-        "Collaborated with the internal development team during sync meetings to review tasks, update sprint goals, and document system workflows.",
+        "Set up the initial code structure for the human resources information system (HRIS).",
+        "Implemented core .NET API logic using domain-driven design.",
+        "Demoed the system to HR each week and gathered feedback on workflows.",
+        "Reviewed tasks with the development team and documented system workflows.",
       ],
       skills: [
         ".NET",
@@ -78,11 +78,11 @@ export const siteConfig: SiteConfig = {
       company: "uTest & Tester Work",
       location: "Remote",
       description:
-        "Executed functional test cases, cross-device stability tests, and detailed defect reproduction reporting across mobile, tablet, and desktop platforms.",
+        "Tested apps on phones, tablets, and desktops and documented bugs so developers could reproduce them.",
       achievements: [
-        "Executed test cases across different applications to detect functional errors and interface anomalies.",
-        "Tested app stability and layout compatibility across multiple mobile devices, tablets, and operating systems.",
-        "Prepared detailed bug reports including step-by-step reproduction instructions, screenshots, and device log files.",
+        "Ran test cases to find broken features and interface issues.",
+        "Checked whether apps stayed stable and layouts worked across devices and operating systems.",
+        "Filed bug reports with steps to reproduce, screenshots, and device logs.",
       ],
       skills: [
         "QA Testing",
@@ -99,7 +99,7 @@ export const siteConfig: SiteConfig = {
     {
       id: "EDU_01",
       category: "ACADEMIC",
-      categoryBadge: "ACADEMIC DEGREE // FORMAL HIGHER EDUCATION",
+      categoryBadge: "ACADEMIC DEGREE",
       program: "Bachelor of Science in Information Technology",
       institution: "Southern Luzon State University – Main Campus",
       period: "2022 – 2026",
@@ -107,30 +107,30 @@ export const siteConfig: SiteConfig = {
       metricBadge: "GPA: 1.53",
       affiliation: "Member of Integrated Student of Information Technology",
       description:
-        "Four-year undergraduate degree program focusing on software engineering, database systems, networking fundamentals, and computer hardware diagnostics.",
+        "Studied software development, databases, networking, and computer hardware diagnostics.",
       pillars: [
         {
           name: "Backend & Software Architecture",
           description:
-            "Enterprise system design, object-oriented programming, and relational database schema construction.",
+            "Object-oriented programming, application design, and relational database modeling.",
           skills: [".NET", "Domain-Driven Design (DDD)", "C#", "SQL Querying"],
         },
         {
           name: "Systems & Networking",
           description:
-            "Network layer protocols, IP address planning, and packet flow simulation.",
+            "IP addressing, network protocols, and routing simulations.",
           skills: ["Routing & Switching", "TCP/IP & Subnetting", "Cisco Packet Tracer"],
         },
         {
           name: "Infrastructure & Security",
           description:
-            "Linux systems administration, access control architectures, and network reconnaissance.",
+            "Linux administration, access controls, and network discovery.",
           skills: ["Linux CLI", "Virtual Machines", "Nmap", "Wireshark", "RBAC"],
         },
         {
           name: "Hardware & IT Operations",
           description:
-            "Modular hardware assembly, component-level troubleshooting, and firmware maintenance.",
+            "PC assembly, hardware troubleshooting, and firmware maintenance.",
           skills: ["PC Assembly & Diagnostics", "Hardware Upgrades", "OS Management"],
         },
       ],
@@ -138,39 +138,39 @@ export const siteConfig: SiteConfig = {
     {
       id: "EDU_02",
       category: "UPSKILL",
-      categoryBadge: "CLOUD WORKFORCE INITIATIVE // INDUSTRY FELLOWSHIP",
+      categoryBadge: "CLOUD TRAINING",
       program: "AWS re/Start Program",
       institution: "Amazon Web Services (AWS) Training & Certification",
       period: "Cohort 2026",
-      location: "Hybrid // Philippines",
+      location: "Hybrid, Philippines",
       cohort: "BATCH PHMAN 31",
       sponsors: ["DigiPlus Interactive Corp.", "Edukasyon.ph"],
       credentialTarget: "AWS Certified Cloud Practitioner (CCP) Readiness",
       description:
-        "Intensive, skills-based training curriculum preparing non-traditional learners for entry-level cloud careers with hands-on labs and scenario-based technical drills.",
+        "Hands-on cloud training covering AWS services, Linux, networking, and scripting.",
       pillars: [
         {
           name: "AWS Core Infrastructure",
           description:
-            "Foundational compute, storage, virtual networking, and identity management in the AWS Cloud.",
+            "Used EC2, S3, VPC, IAM, and RDS in AWS labs.",
           skills: ["Amazon EC2", "Amazon S3", "Amazon VPC", "AWS IAM", "Amazon RDS"],
         },
         {
           name: "Linux & Shell Scripting",
           description:
-            "POSIX shell command proficiency, automated system maintenance, and user permission models.",
+            "Practiced shell commands, process management, and file permissions in Linux.",
           skills: ["Bash Shell", "File Systems", "Process Management", "Permissions"],
         },
         {
           name: "Cloud Networking & Security",
           description:
-            "Virtual private cloud segmentation, stateful security groups, and cloud perimeter defense.",
+            "Configured VPC subnets and controlled traffic with security groups and network ACLs.",
           skills: ["Subnetting", "Security Groups & NACLs", "Zero-Trust Access"],
         },
         {
           name: "Python Automation & Observability",
           description:
-            "Programmatic cloud infrastructure interactions and runtime metrics monitoring.",
+            "Used Python and Boto3 to work with AWS resources and CloudWatch to monitor them.",
           skills: ["Python Scripting", "Boto3 Fundamentals", "Amazon CloudWatch"],
         },
       ],
@@ -186,7 +186,7 @@ export const siteConfig: SiteConfig = {
       credentialUrl: "https://coursera.org/share/cec56f222d28de31555c1700553d8fd5",
       downloadUrl: "/documents/certificates/google-cybersecurity-certificate.pdf",
       description:
-        "Professional cybersecurity certification authorized by Google and offered through Coursera. Attests core competency in network security defense, SIEM tools, threat analysis, Linux command-line operations, and automated incident response.",
+        "Coursework and labs in network security, Linux, Python, threat analysis, and incident response with SIEM tools.",
       skills: [
         "Network Security",
         "Linux CLI",
@@ -206,7 +206,7 @@ export const siteConfig: SiteConfig = {
       certificateNo: "ULI-AKV-04-121-04056-001",
       downloadUrl: "/documents/certificates/tesda-ncii-computer-systems-servicing.pdf",
       description:
-        "National qualification under the Philippine TVET Competency Assessment and Certification System. Verifies competence in installing and configuring computer systems, setup and configuration of computer networks and servers, and hardware diagnostics/maintenance.",
+        "Practical qualification in setting up computers, networks, and servers, and diagnosing hardware problems.",
       skills: [
         "Computer Systems Configuration",
         "Network Setup",
@@ -224,7 +224,7 @@ export const siteConfig: SiteConfig = {
       issuer: "Cisco Systems",
       period: "Expected Q1 – 2027",
       description:
-        "Comprehensive enterprise networking track covering network fundamentals, network access, IP connectivity, IP services, security fundamentals, and automation/programmability.",
+        "Preparing for the CCNA exam through routing, switching, IP services, and network automation practice.",
       skills: ["Routing & Switching", "OSPF / IP Services", "VLANs & Trunking", "Subnetting", "Network Automation"],
       status: "IN_PROGRESS",
     },
@@ -234,7 +234,7 @@ export const siteConfig: SiteConfig = {
       issuer: "Amazon Web Services (AWS)",
       period: "Expected Q1 – 2027",
       description:
-        "Foundational credential validating overall understanding of the AWS Cloud platform, global infrastructure, security compliance, core services, and architectural economics.",
+        "Studying core AWS services, security, billing, and pricing for the Cloud Practitioner exam.",
       skills: ["Cloud Foundations", "AWS Core Architecture", "Security & Compliance", "Billing & Pricing"],
       status: "IN_PROGRESS",
     },
@@ -244,7 +244,7 @@ export const siteConfig: SiteConfig = {
       issuer: "Amazon Web Services (AWS)",
       period: "Expected Q1 – 2027",
       description:
-        "Knowledge and skills in designing high-availability, cost-effective, fault-tolerant, and scalable distributed systems across multi-tier AWS environments.",
+        "Studying how to design reliable, cost-effective AWS systems for the Solutions Architect Associate exam.",
       skills: ["Multi-Tier Architecture", "VPC & Hybrid Networking", "Resilient Storage", "High Availability", "IAM Governance"],
       status: "IN_PROGRESS",
     },
