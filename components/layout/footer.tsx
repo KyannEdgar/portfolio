@@ -23,7 +23,7 @@ export function Footer() {
   const [mounted, setMounted] = useState(false);
   const { setHoveredElementBounds } = useHeroCursor();
 
-  const emailAddress = "kianabustan01@gmail.com";
+  const emailAddress = "contact@kianabustan.com";
 
   // Hydration-safe live Manila local time (UTC+8)
   useEffect(() => {
