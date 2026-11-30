@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
-import { motion } from "framer-motion";
+import { useRef, type CSSProperties } from "react";
 import { SKILLS_MARQUEE_ITEMS } from "@/config";
 import { TechIcon } from "@/components/ui/icons/tech-icons";
+import { useVisibleAnimation } from "@/lib/use-visible-animation";
 import { MarqueeItem } from "@/types";
 
 export interface MarqueeProps {
@@ -19,6 +19,9 @@ export function Marquee({
   className = "",
   showIcons = true,
 }: MarqueeProps = {}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isAnimating = useVisibleAnimation(containerRef);
+
   // Dynamically resolve technologies and concepts from the skills section
   const activeItems = items && items.length > 0 ? items : SKILLS_MARQUEE_ITEMS;
 
@@ -29,23 +32,21 @@ export function Marquee({
 
   return (
     <div
-      className={`relative w-full overflow-hidden border-y border-border bg-card/40 py-4 md:py-5 backdrop-blur-sm ${className}`}
+      ref={containerRef}
+      className={`relative w-full overflow-hidden motion-reduce:overflow-x-auto border-y border-border bg-card/40 py-4 md:py-5 backdrop-blur-sm ${className}`}
       aria-label="Technologies and Engineering Concepts Marquee"
     >
       {/* Edge gradient masks for smooth fade-in/fade-out */}
       <div className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-20 md:w-32 bg-gradient-to-r from-background to-transparent" />
       <div className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-20 md:w-32 bg-gradient-to-l from-background to-transparent" />
 
-      <motion.div
-        className="flex w-max items-center gap-7 whitespace-nowrap will-change-transform"
-        animate={{
-          x: ["0%", shiftTarget],
-        }}
-        transition={{
-          repeat: Infinity,
-          ease: "linear",
-          duration: speed,
-        }}
+      <div
+        className="portfolio-marquee-track flex w-max items-center gap-7 pr-7 whitespace-nowrap"
+        style={{
+          "--marquee-distance": shiftTarget,
+          animationDuration: `${speed}s`,
+          animationPlayState: isAnimating ? "running" : "paused",
+        } as CSSProperties}
       >
         {loopedItems.map((item, idx) => {
           const isTech = item.type === "technology";
@@ -53,7 +54,8 @@ export function Marquee({
           return (
             <div
               key={`${item.id}-${idx}`}
-              className="flex items-center gap-7 select-none"
+              aria-hidden={idx >= activeItems.length || undefined}
+              className={`flex items-center gap-7 select-none ${idx >= activeItems.length ? "motion-reduce:hidden" : ""}`}
             >
               {isTech ? (
                 /* Technology Item: Monochrome Tech Icon + Name */
@@ -88,7 +90,7 @@ export function Marquee({
             </div>
           );
         })}
-      </motion.div>
+      </div>
     </div>
   );
 }
