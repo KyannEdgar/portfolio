@@ -8,6 +8,7 @@ import {
   useSpring,
   MotionValue,
 } from "framer-motion";
+import { useVisibleAnimation } from "@/lib/use-visible-animation";
 
 interface Token {
   text: string;
@@ -129,9 +130,9 @@ function WordToken({
   );
 }
 
-function OrthogonalRoutingCanvas() {
+function OrthogonalRoutingCanvas({ isAnimating }: { isAnimating: boolean }) {
   return (
-    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
       <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#000000_1px,transparent_1px),linear-gradient(to_bottom,#000000_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem] transition-colors duration-500" />
 
       <svg
@@ -163,120 +164,124 @@ function OrthogonalRoutingCanvas() {
           />
         ))}
 
-        <motion.line
-          x1="0%"
-          y1="26%"
-          x2="100%"
-          y2="26%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="60 600"
-          animate={{ strokeDashoffset: [660, -660] }}
-          transition={{ duration: 5.5, repeat: Infinity, ease: "linear", delay: 0.2 }}
-        />
+        {isAnimating && (
+          <g>
+            <motion.line
+              x1="0%"
+              y1="26%"
+              x2="100%"
+              y2="26%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="60 600"
+              animate={{ strokeDashoffset: [660, -660] }}
+              transition={{ duration: 5.5, repeat: Infinity, ease: "linear", delay: 0.2 }}
+            />
 
-        <motion.line
-          x1="0%"
-          y1="54%"
-          x2="100%"
-          y2="54%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="80 700"
-          animate={{ strokeDashoffset: [-780, 780] }}
-          transition={{ duration: 7.2, repeat: Infinity, ease: "linear", delay: 1.8 }}
-        />
+            <motion.line
+              x1="0%"
+              y1="54%"
+              x2="100%"
+              y2="54%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="80 700"
+              animate={{ strokeDashoffset: [-780, 780] }}
+              transition={{ duration: 7.2, repeat: Infinity, ease: "linear", delay: 1.8 }}
+            />
 
-        <motion.line
-          x1="0%"
-          y1="82%"
-          x2="100%"
-          y2="82%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="50 500"
-          animate={{ strokeDashoffset: [550, -550] }}
-          transition={{ duration: 4.8, repeat: Infinity, ease: "linear", delay: 3.1 }}
-        />
+            <motion.line
+              x1="0%"
+              y1="82%"
+              x2="100%"
+              y2="82%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="50 500"
+              animate={{ strokeDashoffset: [550, -550] }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: "linear", delay: 3.1 }}
+            />
 
-        <motion.line
-          x1="0%"
-          y1="12%"
-          x2="100%"
-          y2="12%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="70 650"
-          animate={{ strokeDashoffset: [-720, 720] }}
-          transition={{ duration: 8.5, repeat: Infinity, ease: "linear", delay: 0.8 }}
-        />
+            <motion.line
+              x1="0%"
+              y1="12%"
+              x2="100%"
+              y2="12%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="70 650"
+              animate={{ strokeDashoffset: [-720, 720] }}
+              transition={{ duration: 8.5, repeat: Infinity, ease: "linear", delay: 0.8 }}
+            />
 
-        <motion.line
-          x1="25%"
-          y1="0%"
-          x2="25%"
-          y2="100%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="60 600"
-          animate={{ strokeDashoffset: [660, -660] }}
-          transition={{ duration: 6.0, repeat: Infinity, ease: "linear", delay: 1.0 }}
-        />
+            <motion.line
+              x1="25%"
+              y1="0%"
+              x2="25%"
+              y2="100%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="60 600"
+              animate={{ strokeDashoffset: [660, -660] }}
+              transition={{ duration: 6.0, repeat: Infinity, ease: "linear", delay: 1.0 }}
+            />
 
-        <motion.line
-          x1="70%"
-          y1="0%"
-          x2="70%"
-          y2="100%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="80 700"
-          animate={{ strokeDashoffset: [-780, 780] }}
-          transition={{ duration: 7.8, repeat: Infinity, ease: "linear", delay: 2.4 }}
-        />
+            <motion.line
+              x1="70%"
+              y1="0%"
+              x2="70%"
+              y2="100%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="80 700"
+              animate={{ strokeDashoffset: [-780, 780] }}
+              transition={{ duration: 7.8, repeat: Infinity, ease: "linear", delay: 2.4 }}
+            />
 
-        <motion.line
-          x1="40%"
-          y1="0%"
-          x2="40%"
-          y2="100%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="50 550"
-          animate={{ strokeDashoffset: [600, -600] }}
-          transition={{ duration: 5.0, repeat: Infinity, ease: "linear", delay: 4.2 }}
-        />
+            <motion.line
+              x1="40%"
+              y1="0%"
+              x2="40%"
+              y2="100%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="50 550"
+              animate={{ strokeDashoffset: [600, -600] }}
+              transition={{ duration: 5.0, repeat: Infinity, ease: "linear", delay: 4.2 }}
+            />
 
-        <motion.line
-          x1="85%"
-          y1="0%"
-          x2="85%"
-          y2="100%"
-          className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
-          strokeWidth="1.2"
-          strokeDasharray="65 650"
-          animate={{ strokeDashoffset: [-715, 715] }}
-          transition={{ duration: 8.8, repeat: Infinity, ease: "linear", delay: 0.5 }}
-        />
+            <motion.line
+              x1="85%"
+              y1="0%"
+              x2="85%"
+              y2="100%"
+              className="stroke-black/30 dark:stroke-white/25 transition-colors duration-500"
+              strokeWidth="1.2"
+              strokeDasharray="65 650"
+              animate={{ strokeDashoffset: [-715, 715] }}
+              transition={{ duration: 8.8, repeat: Infinity, ease: "linear", delay: 0.5 }}
+            />
 
-        {KEY_INTERSECTIONS.map((node, idx) => (
-          <motion.rect
-            key={`intersection-${idx}`}
-            x={node.x}
-            y={node.y}
-            width="3"
-            height="3"
-            transform="translate(-1.5, -1.5)"
-            className="fill-black/15 dark:fill-white/10 transition-colors duration-500"
-            animate={{ opacity: [0.05, 0.35, 0.05] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: node.delay,
-            }}
-          />
-        ))}
+            {KEY_INTERSECTIONS.map((node, idx) => (
+              <motion.rect
+                key={`intersection-${idx}`}
+                x={node.x}
+                y={node.y}
+                width="3"
+                height="3"
+                transform="translate(-1.5, -1.5)"
+                className="fill-black/15 dark:fill-white/10 transition-colors duration-500"
+                animate={{ opacity: [0.05, 0.35, 0.05] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: node.delay,
+                }}
+              />
+            ))}
+          </g>
+        )}
       </svg>
 
       <div className="absolute inset-0 z-[1] pointer-events-none bg-[radial-gradient(circle_at_center,rgba(249,250,251,0.88)_0%,transparent_75%)] dark:bg-[radial-gradient(circle_at_center,rgba(8,8,8,0.85)_0%,transparent_75%)] transition-colors duration-500" />
@@ -286,6 +291,8 @@ function OrthogonalRoutingCanvas() {
 
 export function AboutStatement() {
   const containerRef = React.useRef<HTMLDivElement>(null);
+  const stickyRef = React.useRef<HTMLDivElement>(null);
+  const animateBackground = useVisibleAnimation(stickyRef);
 
   // Tracks scroll progress as About approaches the viewport from hero/marquee
   const { scrollYProgress: approachScrollProgress } = useScroll({
@@ -330,19 +337,25 @@ export function AboutStatement() {
     <section
       id="about"
       ref={containerRef}
-      className="relative h-[400vh] w-full bg-background transition-colors duration-500 z-10"
+      className="relative h-[400vh] motion-reduce:h-auto w-full bg-background transition-colors duration-500 z-10"
     >
+      <div className="hidden motion-reduce:block mx-auto max-w-6xl space-y-6 px-6 py-20 text-center text-2xl sm:text-3xl md:text-6xl tracking-tight">
+        <p>{PART1_TOKENS.map(({ text }) => text).join(" ")}</p>
+        <p>{PART2_TOKENS.map(({ text }) => text).join(" ")}</p>
+      </div>
+
       {/* Sticky full-viewport container with depth recede animation */}
       <motion.div
+        ref={stickyRef}
         style={{
           scale: recedeScale,
           opacity: recedeOpacity,
           y: recedeY,
         }}
-        className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center bg-background transition-colors duration-500 origin-center will-change-transform"
+        className="sticky top-0 h-screen w-full overflow-hidden flex motion-reduce:hidden items-center justify-center bg-background transition-colors duration-500 origin-center will-change-transform"
       >
         {/* Autonomous Orthogonal Cloud Routing Background Canvas & Radial Vignette */}
-        <OrthogonalRoutingCanvas />
+        <OrthogonalRoutingCanvas isAnimating={animateBackground} />
 
         {/* Massive Centered Coordinate Space for Sequential Reveal */}
         <div className="relative z-10 w-full max-w-6xl xl:max-w-7xl mx-auto px-6 h-full flex items-center justify-center select-none">

@@ -17,6 +17,7 @@ import {
 } from "@/lib/animation";
 import { SocialIcon } from "@/components/ui/icons/social-icons";
 import { useHeroCursor } from "@/components/ui/hero-cursor-context";
+import { useDesktopMotion } from "@/lib/desktop-motion";
 
 const PORTRAITS = [
   {
@@ -43,6 +44,7 @@ export function Hero() {
   const [isCursorActive, setIsCursorActive] = useState(false);
   const [isResumeHovered, setIsResumeHovered] = useState(false);
 
+  const desktopMotion = useDesktopMotion();
   const { hoveredElementBounds, setHoveredElementBounds } = useHeroCursor();
 
   // Water fluid lag spring configuration for cursor bubble
@@ -54,6 +56,11 @@ export function Hero() {
 
   // Window-level mouse tracking for the entire page
   useEffect(() => {
+    if (!desktopMotion) {
+      setIsCursorActive(false);
+      return;
+    }
+
     const handleWindowMouseMove = (e: MouseEvent) => {
       setIsCursorActive(true);
 
@@ -74,17 +81,17 @@ export function Hero() {
       window.removeEventListener("mousemove", handleWindowMouseMove);
       window.removeEventListener("mouseleave", handleWindowMouseLeave);
     };
-  }, [hoveredElementBounds, mouseX, mouseY]);
+  }, [desktopMotion, hoveredElementBounds, mouseX, mouseY]);
 
   // Snap spring targets to exact element center on absorption
   useEffect(() => {
-    if (hoveredElementBounds) {
+    if (desktopMotion && hoveredElementBounds) {
       const centerX = hoveredElementBounds.x + hoveredElementBounds.width / 2;
       const centerY = hoveredElementBounds.y + hoveredElementBounds.height / 2;
       mouseX.set(centerX);
       mouseY.set(centerY);
     }
-  }, [hoveredElementBounds, mouseX, mouseY]);
+  }, [desktopMotion, hoveredElementBounds, mouseX, mouseY]);
 
   const scrollAnimationRef = useRef<number | null>(null);
 
@@ -106,6 +113,11 @@ export function Hero() {
 
     const target = document.getElementById("about");
     if (!target) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      target.scrollIntoView({ behavior: "instant" });
+      return;
+    }
 
     if (scrollAnimationRef.current !== null) {
       cancelAnimationFrame(scrollAnimationRef.current);
@@ -205,28 +217,30 @@ export function Hero() {
       <div className="pointer-events-none absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/[0.03] blur-[140px]" />
 
       {/* Trailing Inverted Fluid Water Bubble */}
-      <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[60] bg-white mix-blend-difference hidden md:block"
-        style={{
-          x: smoothX,
-          y: smoothY,
-          translateX: "-50%",
-          translateY: "-50%",
-        }}
-        animate={{
-          width: targetWidth,
-          height: targetHeight,
-          borderRadius: targetRadius,
-          opacity: isBubbleVisible ? 1 : 0,
-          scale: isBubbleVisible ? 1 : 0.4,
-        }}
-        transition={{
-          type: "spring",
-          stiffness: 280,
-          damping: 24,
-          mass: 0.5,
-        }}
-      />
+      {desktopMotion && (
+        <motion.div
+          className="pointer-events-none fixed top-0 left-0 z-[60] bg-white mix-blend-difference hidden md:block"
+          style={{
+            x: smoothX,
+            y: smoothY,
+            translateX: "-50%",
+            translateY: "-50%",
+          }}
+          animate={{
+            width: targetWidth,
+            height: targetHeight,
+            borderRadius: targetRadius,
+            opacity: isBubbleVisible ? 1 : 0,
+            scale: isBubbleVisible ? 1 : 0.4,
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 280,
+            damping: 24,
+            mass: 0.5,
+          }}
+        />
+      )}
 
       {/* Master Framer Motion Stagger Container */}
       <motion.div

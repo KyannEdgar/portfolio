@@ -103,6 +103,20 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-marquee-track {
+    animation-name: portfolio-marquee;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes portfolio-marquee {
+  to {
+    transform: translateX(var(--marquee-distance));
+  }
+}
+
 /* Custom subtle grid background */
 .bg-grid-pattern {
   background-size: 36px 36px;

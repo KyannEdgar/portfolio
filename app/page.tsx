@@ -27,7 +27,7 @@ export default function Home() {
       {/* =========================================================================
           SECTION 01: CERTIFICATIONS (Curtain Layer over About)
           ========================================================================= */}
-      <div className="relative z-20 bg-background -mt-[100vh] shadow-[0_-25px_60px_rgba(0,0,0,0.07)] dark:shadow-[0_-35px_70px_rgba(0,0,0,0.95)]">
+      <div className="relative z-20 bg-background -mt-[100vh] motion-reduce:mt-0 shadow-[0_-25px_60px_rgba(0,0,0,0.07)] dark:shadow-[0_-35px_70px_rgba(0,0,0,0.95)]">
         <SectionCurtainDivider />
         <CertificationsSection />
       </div>
