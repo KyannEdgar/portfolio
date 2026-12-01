@@ -286,7 +286,7 @@ export const PROJECTS_DATA: ProjectSystem[] = [
       "Switch security: Configured port security and SSH management and disabled unused ports.",
       "Internet access: Simulated outbound IPv4 access with NAT and PAT.",
     ],
-    githubUrl: "https://github.com/your-username/retail-store-network",
+    githubUrl: "https://github.com/KyannEdgar/cisco-packet-tracer-labs",
     keyHighlights: [
       "Separate VLANs for payment terminals and guest traffic.",
       "Inter-VLAN routing through switch virtual interfaces.",
@@ -325,7 +325,7 @@ export const PROJECTS_DATA: ProjectSystem[] = [
       "Addressing: Used DHCP for client addresses and PAT for outbound traffic.",
       "Validation: Used pings and path tracing to check connectivity in the simulation.",
     ],
-    githubUrl: "https://github.com/your-username/computer-shop-network",
+    githubUrl: "https://github.com/KyannEdgar/cisco-packet-tracer-labs",
     keyHighlights: [
       "LACP bundles links between switches.",
       "VLANs separate cashier terminals from gaming PCs.",
