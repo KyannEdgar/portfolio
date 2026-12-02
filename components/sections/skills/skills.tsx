@@ -260,6 +260,7 @@ export function SkillsSection() {
               <div className="hidden lg:flex lg:col-span-7 flex-col min-h-0">
                 <div
                   ref={listRef}
+                  data-lenis-prevent
                   onMouseMove={(e) => {
                     mousePosRef.current = { x: e.clientX, y: e.clientY };
                   }}

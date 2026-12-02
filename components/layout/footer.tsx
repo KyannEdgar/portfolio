@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useState, useEffect } from "react";
+import { useLenis } from "lenis/react";
 import { siteConfig } from "@/config";
 import { useHeroCursor } from "@/components/ui/hero-cursor-context";
 import {
@@ -22,6 +23,7 @@ export function Footer() {
   const [timeString, setTimeString] = useState<string>("");
   const [mounted, setMounted] = useState(false);
   const { setHoveredElementBounds } = useHeroCursor();
+  const lenis = useLenis();
 
   const emailAddress = "contact@kianabustan.com";
 
@@ -55,7 +57,11 @@ export function Footer() {
   };
 
   const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleMagneticHover = (e: React.MouseEvent<HTMLElement>) => {
@@ -145,7 +151,7 @@ export function Footer() {
           <div className="md:col-span-5 flex flex-col justify-between space-y-4">
             <div>
               <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                ENGINEERING PROFILE
+                DEVELOPER PROFILE
               </h3>
               <p className="mt-2 text-2xl font-bold tracking-tight text-foreground font-sans">
                 {siteConfig.name}

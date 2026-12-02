@@ -315,6 +315,7 @@ export function ProjectsSection() {
               >
                 <div
                   ref={listRef}
+                  data-lenis-prevent
                   onMouseMove={(e) => {
                     mousePosRef.current = { x: e.clientX, y: e.clientY };
                   }}

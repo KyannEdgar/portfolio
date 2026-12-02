@@ -10,6 +10,7 @@ import {
   useSpring,
 } from "framer-motion";
 import { ArrowDown, Download, FileText } from "lucide-react";
+import { useLenis } from "lenis/react";
 import { siteConfig } from "@/config";
 import {
   heroContainerVariants,
@@ -46,6 +47,7 @@ export function Hero() {
 
   const desktopMotion = useDesktopMotion();
   const { hoveredElementBounds, setHoveredElementBounds } = useHeroCursor();
+  const lenis = useLenis();
 
   // Water fluid lag spring configuration for cursor bubble
   const mouseX = useMotionValue(-200);
@@ -114,6 +116,24 @@ export function Hero() {
     const target = document.getElementById("about");
     if (!target) return;
 
+    // Target the start of About where Statement 1 is fully displayed
+    const targetPosition = target.getBoundingClientRect().top + window.scrollY;
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    if (lenis) {
+      lenis.scrollTo(targetPosition, {
+        duration: 2.0,
+        easing: easeInOutCubic,
+        onComplete: () => {
+          if (typeof window !== "undefined" && window.location.hash) {
+            window.history.replaceState(null, "", window.location.pathname);
+          }
+        },
+      });
+      return;
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       target.scrollIntoView({ behavior: "instant" });
       return;
@@ -130,14 +150,9 @@ export function Hero() {
     }
 
     const startPosition = window.scrollY;
-    // Target the start of About where Statement 1 is fully displayed
-    const targetPosition = target.getBoundingClientRect().top + window.scrollY;
     const distance = targetPosition - startPosition;
     const duration = 2200; // Slower, paced cinematic scroll
     let startTime: number | null = null;
-
-    const easeInOutCubic = (t: number) =>
-      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
     const step = (currentTime: number) => {
       if (startTime === null) startTime = currentTime;

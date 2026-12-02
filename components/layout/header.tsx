@@ -4,6 +4,7 @@ import * as React from "react";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { siteConfig } from "@/config";
 import { useHeroCursor } from "@/components/ui/hero-cursor-context";
 
@@ -14,9 +15,24 @@ export function Header() {
   const [hoveredNavId, setHoveredNavId] = useState<string | null>(null);
 
   const { setHoveredElementBounds, setIsHeaderHovered } = useHeroCursor();
+  const lenis = useLenis();
+  const lenisRef = React.useRef(lenis);
+  lenisRef.current = lenis;
 
   const scrollAnimationRef = React.useRef<number | null>(null);
   const isAutoScrollingRef = React.useRef<boolean>(false);
+
+  // Release programmatic scroll lock if the user manually scrolls mid-flight
+  useEffect(() => {
+    if (!lenis) return;
+    const handleVirtualScroll = () => {
+      isAutoScrollingRef.current = false;
+    };
+    lenis.on("virtual-scroll", handleVirtualScroll);
+    return () => {
+      lenis.off("virtual-scroll", handleVirtualScroll);
+    };
+  }, [lenis]);
 
   const { scrollY } = useScroll();
 
@@ -92,23 +108,50 @@ export function Header() {
 
     setActiveSection(targetId);
 
-    // Temporarily bypass any browser smooth-scroll interception
-    if (typeof document !== "undefined") {
-      document.documentElement.style.scrollBehavior = "auto";
-    }
-
     // Do NOT subtract headerOffset: sections have built-in py-24/py-32 padding and sticky top-0 containers.
     // Scrolling directly to the section top tucks the preceding SectionCurtainDivider off-screen.
     const targetPosition =
       targetId === "landing"
         ? 0
         : Math.ceil(target.getBoundingClientRect().top + window.scrollY);
-    const startPosition = window.scrollY;
-    const distance = targetPosition - startPosition;
-    let startTime: number | null = null;
 
     const easeInOutCubic = (t: number) =>
       t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const finishAutoScroll = () => {
+      isAutoScrollingRef.current = false;
+      // Maintain clean production URL with no hash fragment
+      if (typeof window !== "undefined" && window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+      setActiveSection(targetId);
+
+      // Confirm final header visibility state
+      if (targetId === "landing") {
+        setHidden(false);
+      } else {
+        setHidden(true);
+      }
+    };
+
+    const activeLenis = lenisRef.current;
+    if (activeLenis) {
+      activeLenis.scrollTo(targetPosition, {
+        duration: duration / 1000,
+        easing: easeInOutCubic,
+        onComplete: finishAutoScroll,
+      });
+      return;
+    }
+
+    // Fallback when Lenis instance is unavailable
+    if (typeof document !== "undefined") {
+      document.documentElement.style.scrollBehavior = "auto";
+    }
+
+    const startPosition = window.scrollY;
+    const distance = targetPosition - startPosition;
+    let startTime: number | null = null;
 
     const step = (currentTime: number) => {
       if (startTime === null) startTime = currentTime;
@@ -126,22 +169,10 @@ export function Header() {
         scrollAnimationRef.current = requestAnimationFrame(step);
       } else {
         scrollAnimationRef.current = null;
-        isAutoScrollingRef.current = false;
         if (typeof document !== "undefined") {
           document.documentElement.style.scrollBehavior = "";
         }
-        // Maintain clean production URL with no hash fragment
-        if (typeof window !== "undefined" && window.location.hash) {
-          window.history.replaceState(null, "", window.location.pathname);
-        }
-        setActiveSection(targetId);
-
-        // Confirm final header visibility state
-        if (targetId === "landing") {
-          setHidden(false);
-        } else {
-          setHidden(true);
-        }
+        finishAutoScroll();
       }
     };
 
