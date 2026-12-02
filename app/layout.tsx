@@ -5,9 +5,11 @@ import { ThemeProvider } from "@/components/ui/theme-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { HeroCursorProvider } from "@/components/ui/hero-cursor-context";
+import { SmoothScrollProvider } from "@/components/ui/smooth-scroll-provider";
 import { Preloader } from "@/components/ui/preloader";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const inter = Inter({
@@ -95,12 +97,14 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <HeroCursorProvider>
-            <Preloader />
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-1">{children}</main>
-              <Footer />
-            </div>
+            <SmoothScrollProvider>
+              <Preloader />
+              <div className="relative flex min-h-screen flex-col">
+                <Header />
+                <main className="flex-1">{children}</main>
+                <Footer />
+              </div>
+            </SmoothScrollProvider>
           </HeroCursorProvider>
         </ThemeProvider>
         <Analytics />
