@@ -12,6 +12,11 @@ export const SKILL_CATEGORIES: SkillCategoryDef[] = [
     description: "Cloud services, databases, and version control",
   },
   {
+    id: "ai",
+    label: "AI",
+    description: "Coding agents and AI-assisted development",
+  },
+  {
     id: "os",
     label: "OPERATING SYSTEMS",
     description: "Linux and Windows",
@@ -34,6 +39,26 @@ export const SKILL_CATEGORIES: SkillCategoryDef[] = [
 ];
 
 export const SKILLS_DATA: SkillItem[] = [
+  {
+    name: "Codex",
+    category: "ai",
+    icon: "codex",
+    description:
+      "I use Codex to plan changes, review diffs, and run build and browser checks. I match the model and reasoning effort to the task to manage time and token use.",
+    proficiency: "Intermediate",
+    tags: ["Model Selection", "Code Review"],
+    tierDefinition: "Can guide a change from planning through verification.",
+  },
+  {
+    name: "Antigravity",
+    category: "ai",
+    icon: "antigravity",
+    description:
+      "I use Antigravity alongside Codex in the same repositories. I keep Markdown handoffs so either agent can pick up the work with the right context.",
+    proficiency: "Intermediate",
+    tags: ["Agent Workflows", "Context Handoffs"],
+    tierDefinition: "Can carry project context across coding agents.",
+  },
   // ==========================================
   // Development & Cloud (dev-cloud)
   // ==========================================

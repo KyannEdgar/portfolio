@@ -1,4 +1,5 @@
 import React from "react";
+import { Terminal, Workflow } from "lucide-react";
 
 export interface TechIconProps extends React.SVGProps<SVGSVGElement> {
   name: string;
@@ -8,6 +9,10 @@ export function TechIcon({ name, className = "h-6 w-6", ...props }: TechIconProp
   const normalized = name.toLowerCase().replace(/[^a-z0-9]/g, "");
 
   switch (normalized) {
+    case "codex":
+      return <Terminal className={className} aria-hidden="true" {...props} />;
+    case "antigravity":
+      return <Workflow className={className} aria-hidden="true" {...props} />;
     case "aws":
       return (
         <svg
