@@ -7,14 +7,14 @@ export const SKILL_CATEGORIES: SkillCategoryDef[] = [
     description: "All tools and platforms",
   },
   {
-    id: "dev-cloud",
-    label: "DEVELOPMENT & CLOUD",
-    description: "Cloud services, databases, and version control",
-  },
-  {
     id: "ai",
     label: "AI",
     description: "Coding agents and AI-assisted development",
+  },
+  {
+    id: "dev-cloud",
+    label: "DEVELOPMENT & CLOUD",
+    description: "Cloud services, databases, and version control",
   },
   {
     id: "os",

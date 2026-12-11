@@ -180,7 +180,7 @@ function Intro({ onFinish }: { onFinish: () => void }) {
                   Kian Edgar Abustan
                 </h1>
                 <p className="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-neutral-400">
-                  Cloud Systems &amp; Network Infrastructure
+                  Cloud Infrastructure &amp; Agentic Workflow
                 </p>
               </div>
 
