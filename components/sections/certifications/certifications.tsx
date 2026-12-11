@@ -12,6 +12,7 @@ import {
 import { PrimeReactProvider } from "primereact/api";
 import { Timeline } from "@primereact/ui/timeline";
 import { siteConfig } from "@/config";
+import { useLenis } from "lenis/react";
 import { useHeroCursor, useMagneticHover } from "@/components/ui/hero-cursor-context";
 import { customSpring } from "@/lib/animation";
 import { SectionHeader } from "@/components/ui/section-header";
@@ -64,6 +65,7 @@ export function CertificationsSection() {
   const [mobileCertGroup, setMobileCertGroup] = useState<"verified" | "inProgress">("verified");
   const { setHoveredElementBounds } = useHeroCursor();
   const { bind, handleMouseLeave: handleBadgeLeave } = useMagneticHover(6);
+  const lenis = useLenis();
 
   const mobileFilteredCerts = mobileCertGroup === "verified" ? VERIFIED_ITEMS : IN_PROGRESS_ITEMS;
 
@@ -110,10 +112,14 @@ export function CertificationsSection() {
     const targetProgress = (cardIdx / 4) * 0.65;
     const targetScrollY = containerTop + targetProgress * totalScrollable;
 
-    window.scrollTo({
-      top: targetScrollY,
-      behavior: "smooth",
-    });
+    if (lenis) {
+      lenis.scrollTo(targetScrollY, { duration: 0.9 });
+    } else {
+      window.scrollTo({
+        top: targetScrollY,
+        behavior: "smooth",
+      });
+    }
   };
 
   const isUserInVerified = activeIndex < 2;
@@ -140,7 +146,7 @@ export function CertificationsSection() {
             badgeLabel="CREDENTIALS // INDUSTRY ATTESTATIONS"
             number="01/"
             title="Certifications"
-            subtitle="Verified Technical Credentials & Cloud Specializations"
+            subtitle="Earned credentials and exams in progress"
           />
 
           {/* Mobile Centered Workbench Container (< 1024px) */}
@@ -272,7 +278,7 @@ export function CertificationsSection() {
                       </a>
                     ) : (
                       <div className="font-mono text-[10px] text-neutral-500 uppercase tracking-wider">
-                        Roadmap Attestation
+                        In progress
                       </div>
                     )}
                     {cert.credentialUrl && (
@@ -315,7 +321,7 @@ export function CertificationsSection() {
                         }`}
                       />
                       <span className="font-mono text-xs font-bold uppercase tracking-widest text-foreground">
-                        VERIFIED ATTESTATIONS
+                        EARNED CREDENTIALS
                       </span>
                     </div>
 
@@ -410,7 +416,7 @@ export function CertificationsSection() {
                         }`}
                       />
                       <span className="font-mono text-xs font-bold uppercase tracking-widest text-foreground">
-                        PIPELINE // IN-PROGRESS
+                        IN PROGRESS
                       </span>
                     </div>
 
@@ -651,7 +657,7 @@ export function CertificationsSection() {
                         </a>
                       ) : (
                         <div className="font-mono text-xs text-neutral-500 uppercase tracking-wider">
-                          Roadmap Attestation
+                          In progress
                         </div>
                       )}
 

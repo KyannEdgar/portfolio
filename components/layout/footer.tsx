@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useState, useEffect } from "react";
+import { useLenis } from "lenis/react";
 import { siteConfig } from "@/config";
 import { useHeroCursor } from "@/components/ui/hero-cursor-context";
 import {
@@ -22,8 +23,9 @@ export function Footer() {
   const [timeString, setTimeString] = useState<string>("");
   const [mounted, setMounted] = useState(false);
   const { setHoveredElementBounds } = useHeroCursor();
+  const lenis = useLenis();
 
-  const emailAddress = "kianabustan01@gmail.com";
+  const emailAddress = "contact@kianabustan.com";
 
   // Hydration-safe live Manila local time (UTC+8)
   useEffect(() => {
@@ -55,7 +57,11 @@ export function Footer() {
   };
 
   const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (lenis) {
+      lenis.scrollTo(0, { duration: 1.2 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleMagneticHover = (e: React.MouseEvent<HTMLElement>) => {
@@ -145,7 +151,7 @@ export function Footer() {
           <div className="md:col-span-5 flex flex-col justify-between space-y-4">
             <div>
               <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                ENGINEERING PROFILE
+                DEVELOPER PROFILE
               </h3>
               <p className="mt-2 text-2xl font-bold tracking-tight text-foreground font-sans">
                 {siteConfig.name}
@@ -169,7 +175,7 @@ export function Footer() {
           {/* Column 2: Index Navigation (4 Cols) */}
           <div className="md:col-span-4 flex flex-col">
             <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
-              INDEX NAVIGATION
+              SECTIONS
             </h3>
             <nav className="flex flex-col space-y-2.5">
               {siteConfig.navigation.map((item) => (
@@ -204,7 +210,7 @@ export function Footer() {
           {/* Column 3: Direct Channels & Connect (3 Cols) */}
           <div className="md:col-span-3 flex flex-col">
             <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-4">
-              DIRECT CHANNELS
+              CONTACT
             </h3>
             <div className="flex flex-col space-y-2.5">
               {siteConfig.socials.map((social) => {

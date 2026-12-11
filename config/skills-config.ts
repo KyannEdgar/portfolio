@@ -4,7 +4,7 @@ export const SKILL_CATEGORIES: SkillCategoryDef[] = [
   {
     id: "all",
     label: "ALL TOOLS",
-    description: "Complete technical toolchain & platform proficiencies",
+    description: "All tools and platforms",
   },
   {
     id: "ai",
@@ -14,27 +14,27 @@ export const SKILL_CATEGORIES: SkillCategoryDef[] = [
   {
     id: "dev-cloud",
     label: "DEVELOPMENT & CLOUD",
-    description: "Cloud infrastructure, PaaS platforms, databases & version control",
+    description: "Cloud services, databases, and version control",
   },
   {
     id: "os",
     label: "OPERATING SYSTEMS",
-    description: "Enterprise operating systems & kernel environments",
+    description: "Linux and Windows",
   },
   {
     id: "design",
     label: "UI/UX & DESIGN",
-    description: "Visual design, layout systems & interface prototyping",
+    description: "Interface design, graphics, and prototypes",
   },
   {
     id: "shell",
     label: "SHELL & CLI",
-    description: "Automation scripting, command-line interfaces & shell runtimes",
+    description: "Shell commands and scripting",
   },
   {
     id: "networking",
     label: "NETWORKING TOOLS",
-    description: "Packet capture, network reconnaissance & topology simulation",
+    description: "Packet analysis, network discovery, and simulation",
   },
 ];
 
@@ -67,88 +67,88 @@ export const SKILLS_DATA: SkillItem[] = [
     category: "dev-cloud",
     icon: "aws",
     description:
-      "Architected a serverless, event-driven cloud application. Utilized AWS Lambda and EventBridge to automate data pipelines for predictive generation and grading. Integrated Amazon Bedrock for generative AI reasoning, DynamoDB for central storage, and AWS IAM to enforce least-privilege security.",
+      "I used Lambda and EventBridge to schedule CourtEdge's prediction and grading jobs. Bedrock generates the analysis, DynamoDB stores results, and IAM limits service access.",
     proficiency: "Advanced",
     tags: ["Serverless", "EventDriven", "GenAI"],
     tierDefinition:
-      "Capable of designing, securing, and deploying zero-maintenance serverless backends.",
+      "Can deploy and secure serverless applications on AWS.",
   },
   {
     name: "Google Cloud",
     category: "dev-cloud",
     icon: "gcp",
     description:
-      "Integrated multiple Google Maps APIs (including routing, geocoding, and places) used for location-based features for a full-stack capstone project. Managed project environments, API credential security, and usage quotas within the GCP Console.",
+      "I used Google Maps APIs for routing, geocoding, and place search in my capstone. I managed API credentials and quotas in Google Cloud.",
     proficiency: "Intermediate",
     tags: ["GoogleMapsAPI", "APIIntegration", "CloudConsole"],
     tierDefinition:
-      "Comfortable with common tasks, including navigating the console, provisioning specific API services, and implementing basic security restrictions.",
+      "Can enable Google Cloud APIs and configure credential restrictions.",
   },
   {
     name: "GitHub",
     category: "dev-cloud",
     icon: "github",
     description:
-      "Managed source code versioning and project repositories using standard branch-based workflows. Handled commits, merges, and pull requests to maintain a clean codebase history and track project development.",
+      "I use branches, pull requests, and merges to manage changes across projects.",
     proficiency: "Intermediate",
     tags: ["VersionControl", "GitFlow", "SourceCodeManagement"],
     tierDefinition:
-      "Comfortable with common tasks, including standard repository management, branching, and code integration.",
+      "Can manage repositories and integrate changes across branches.",
   },
   {
     name: "Vercel",
     category: "dev-cloud",
     icon: "vercel",
     description:
-      "Explored foundational deployment workflows and platform capabilities. Gained a practical understanding of continuous deployment concepts and how to connect Git repositories to host frontend applications on edge infrastructure.",
+      "I've connected Git repositories to Vercel and practiced deploying frontend projects.",
     proficiency: "Basic",
     tags: ["Deployment", "EdgeComputing", "FrontendHosting"],
     tierDefinition:
-      "Familiar with core concepts and basic platform navigation.",
+      "Can set up a basic deployment from Git.",
   },
   {
     name: "Supabase",
     category: "dev-cloud",
     icon: "supabase",
     description:
-      "Explored foundational backend-as-a-service workflows. Gained a practical understanding of provisioning PostgreSQL databases, navigating the studio dashboard, and the basic concepts behind built-in authentication and Row Level Security (RLS).",
+      "I've worked through PostgreSQL setup in Supabase and explored authentication and row-level security.",
     proficiency: "Basic",
     tags: ["PostgreSQL", "BaaS", "Backend"],
     tierDefinition:
-      "Familiar with core database concepts and basic platform navigation.",
+      "Familiar with the Supabase dashboard and basic database setup.",
   },
   {
     name: "Firebase",
     category: "dev-cloud",
     icon: "firebase",
     description:
-      "Architected and deployed a complete serverless backend ecosystem, successfully integrating Firebase Authentication, NoSQL databases (Firestore), Cloud Storage, and Web Hosting to power a full-stack application.",
+      "I used Firebase Authentication, Firestore, Cloud Storage, and Hosting for a full-stack application.",
     proficiency: "Advanced",
     tags: ["NoSQL", "BaaS", "Authentication"],
     tierDefinition:
-      "Highly capable of independently setting up, configuring, and managing a comprehensive suite of Firebase services for end-to-end application delivery.",
+      "Can configure Firebase services for a full-stack application.",
   },
   {
     name: "Discord",
     category: "dev-cloud",
     icon: "discord",
     description:
-      "Experienced in architecting Discord servers for development teams and communities. Proficient in setting up custom webhooks, deploying bot automations, and integrating external services to streamline project notifications and workflows.",
+      "I set up Discord servers, configure role permissions, and use bots and webhooks for project notifications.",
     proficiency: "Proficient",
     tags: ["Webhooks", "BotAutomation", "RolePermissions"],
     tierDefinition:
-      "Confident in configuring complex server environments from scratch, managing strict role-based permissions, and seamlessly integrating automated bot workflows and API webhooks.",
+      "Can set up a server with roles, bots, and webhooks.",
   },
   {
     name: "Docker",
     category: "dev-cloud",
     icon: "docker",
     description:
-      "Applied containerization fundamentals to support local development workflows for an enterprise HRIS project. Familiar with image/container lifecycles and running isolated service environments.",
+      "I ran local services in Docker for the HR system I worked on during my internship.",
     proficiency: "Intermediate",
     tags: ["Containerization", "DockerCLI", "LocalDevEnvironment"],
     tierDefinition:
-      "Comfortable with foundational container tasks, including running basic images, container runtimes, and maintaining consistent local service environments.",
+      "Can run images and manage containers for local development.",
   },
 
   // ==========================================
@@ -159,22 +159,22 @@ export const SKILLS_DATA: SkillItem[] = [
     category: "os",
     icon: "linux",
     description:
-      "Proficient in multiple Linux distributions for software development and daily operations, with a strong command of file systems, package management, and environment configuration comparable to my fluency in Windows.",
+      "I use Linux for development and day-to-day work, including package installation and environment setup.",
     proficiency: "Proficient",
     tags: ["MultiDistro", "CLI", "PowerUser"],
     tierDefinition:
-      "Comfortably operates and navigates Linux environments natively for day-to-day tasks, personal workflows, and general computing.",
+      "Can work in Linux across multiple distributions.",
   },
   {
     name: "Windows",
     category: "os",
     icon: "windows",
     description:
-      "Native fluency in Windows desktop operating systems. Highly capable of advanced system configuration, deep troubleshooting, software management, and optimizing the environment for daily computing and local development workflows.",
+      "I use Windows for daily work, development, system configuration, and troubleshooting.",
     proficiency: "Advanced",
     tags: ["DesktopOS", "PowerUser", "SystemConfiguration"],
     tierDefinition:
-      "Possesses deep operational knowledge of the client OS, easily executing complex customizations and resolving system issues as a power user.",
+      "Can configure Windows and troubleshoot system and software issues.",
   },
 
   // ==========================================
@@ -185,33 +185,33 @@ export const SKILLS_DATA: SkillItem[] = [
     category: "design",
     icon: "figma",
     description:
-      "Designed and prototyped user interfaces and experiences across multiple projects. Used Figma to translate conceptual ideas into interactive mockups and cohesive design systems.",
+      "I use Figma to design interfaces and build interactive prototypes for projects.",
     proficiency: "Proficient",
     tags: ["UIUX", "Prototyping", "Wireframing"],
     tierDefinition:
-      "Highly capable of independently designing complete, multi-screen applications and interactive prototypes from scratch.",
+      "Can design and prototype multi-screen applications.",
   },
   {
     name: "Adobe Photoshop",
     category: "design",
     icon: "photoshop",
     description:
-      "Used Photoshop for various real-world projects, creating a wide range of graphics. Comfortable making everything from logos and event posters to overall branding and UI layouts.",
+      "I use Photoshop for logos, posters, branding, and interface mockups.",
     proficiency: "Advanced",
     tags: ["GraphicDesign", "Branding", "VisualDesign"],
     tierDefinition:
-      "Confident using it in real-world projects, easily handling different types of creative tasks without needing much guidance.",
+      "Can produce graphics for projects independently.",
   },
   {
     name: "Adobe Illustrator",
     category: "design",
     icon: "illustrator",
     description:
-      "Can create vector graphics and custom iconography across multiple projects. Applied Illustrator to construct foundational assets from scratch, providing clean, resizable elements for brand identities and user interfaces.",
+      "I create scalable graphics and icons in Illustrator for branding and interfaces.",
     proficiency: "Advanced",
     tags: ["VectorDesign", "AssetCreation", "GraphicDesign"],
     tierDefinition:
-      "Confident using it in real-world projects, independently managing custom asset design from initial concept to final export.",
+      "Can take a vector asset from concept through export.",
   },
 
   // ==========================================
@@ -222,22 +222,22 @@ export const SKILLS_DATA: SkillItem[] = [
     category: "shell",
     icon: "powershell",
     description:
-      "Executed command-line operations for troubleshooting. Capable of sourcing, understanding, and adapting external scripts to configure local environments.",
+      "I use PowerShell to troubleshoot Windows and adapt scripts for local setup.",
     proficiency: "Intermediate",
     tags: ["CLI", "Scripting", "SystemManagement"],
     tierDefinition:
-      "Comfortable with common tasks, specifically running standard commands and modifying existing scripts to achieve desired outcomes.",
+      "Can run commands and modify existing scripts.",
   },
   {
     name: "Bash",
     category: "shell",
     icon: "bash",
     description:
-      "Navigated and managed Linux environments without a graphical interface (GUI). Comfortable using standard command-line tools for file management and system operations, while looking up references for more complex shell scripts.",
+      "I use Bash to manage files and run common tasks on Linux systems without a graphical interface.",
     proficiency: "Intermediate",
     tags: ["CLI", "Linux", "Shell"],
     tierDefinition:
-      "Comfortable with common tasks, easily moving around the file system and executing basic commands in headless setups.",
+      "Can navigate the file system and run routine commands in a terminal.",
   },
 
   // ==========================================
@@ -248,33 +248,33 @@ export const SKILLS_DATA: SkillItem[] = [
     category: "networking",
     icon: "wireshark",
     description:
-      "Gained hands-on experience during a networking certification program. Capable of capturing network traffic, applying basic display filters, and inspecting common protocols to understand general network behavior.",
+      "I used Wireshark in networking labs to capture traffic, apply display filters, and inspect common protocols.",
     proficiency: "Intermediate",
     tags: ["PacketAnalysis", "ProtocolInspection", "Networking"],
     tierDefinition:
-      "Comfortable with common tasks, like navigating the interface to set up captures and read basic packet data.",
+      "Can set up captures and interpret basic packet data.",
   },
   {
     name: "Nmap",
     category: "networking",
     icon: "nmap",
     description:
-      "Explored fundamental network discovery techniques during a certification program. Capable of executing standard command-line scans to identify live hosts, open ports, and basic network services without utilizing complex configurations or advanced scripts.",
+      "I practiced using Nmap in networking labs to identify hosts, open ports, and services.",
     proficiency: "Basic",
     tags: ["NetworkScanning", "PortScanning", "Reconnaissance"],
     tierDefinition:
-      "Familiar with core concepts and basic commands for introductory network reconnaissance.",
+      "Familiar with basic network discovery commands.",
   },
   {
     name: "Cisco Packet Tracer",
     category: "networking",
     icon: "cisco",
     description:
-      "Designed and constructed network topologies to simulate real-world infrastructure. Structured custom networking labs from the ground up, configuring routing, switching, and end-device behaviors to test various architectural scenarios.",
+      "I build Cisco Packet Tracer labs to practice configuring and troubleshooting routing and switching.",
     proficiency: "Advanced",
     tags: ["NetworkSimulation", "TopologyDesign", "LabCreation"],
     tierDefinition:
-      "Highly capable of independently building, simulating, and troubleshooting complex network environments without relying on pre-built templates.",
+      "Can build and troubleshoot lab topologies from scratch.",
   },
 ];
 
