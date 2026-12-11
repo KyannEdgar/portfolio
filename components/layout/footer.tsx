@@ -151,10 +151,10 @@ export function Footer() {
                 {siteConfig.name}
               </p>
               <p className="mt-1 font-mono text-xs text-foreground/70">
-                Cloud Systems &amp; Network Infrastructure
+                {siteConfig.role}
               </p>
               <p className="mt-3 text-xs leading-relaxed text-muted-foreground max-w-sm">
-                Building foundational expertise in cloud infrastructure and enterprise networking. Actively learning and pursuing industry certifications with a commitment to continuous technical mastery.
+                I’m an IT graduate building projects as I work toward a career in cloud and AI engineering.
               </p>
             </div>
 

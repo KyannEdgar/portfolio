@@ -4,10 +4,10 @@ import { SKILLS_DATA, SKILLS_MARQUEE_ITEMS } from "./skills-config";
 export const siteConfig: SiteConfig = {
   name: "Kian Abustan",
   author: "Kian Abustan",
-  role: "Principal Infrastructure & Security Architect",
+  role: "Aspiring Cloud and AI Engineer",
   title: "Infrastructure & Cloud Engineering Portfolio",
   description:
-    "High-throughput multi-cloud architectures, resilient zero-trust networking, eBPF-driven telemetry, and post-quantum cryptographic systems.",
+    "Kian Abustan is an aspiring cloud and AI engineer. Browse his projects and learn about his background and experience.",
   location: "Distributed // Global Anycast",
   navigation: [
     { id: "certifications", number: "01", label: "Certifications", href: "#certifications" },

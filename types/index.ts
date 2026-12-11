@@ -70,6 +70,7 @@ export interface InProgressCertification {
 }
 
 export type SkillCategory =
+  | "ai"
   | "all"
   | "dev-cloud"
   | "os"

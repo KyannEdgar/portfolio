@@ -513,7 +513,7 @@ export function Hero() {
           {/* Zone 2 (Center): Role Descriptor */}
           <div className="order-1 md:order-2 flex justify-center px-4">
             <p className="font-mono text-xs md:text-sm uppercase tracking-wider sm:tracking-widest text-muted-foreground text-center max-w-[260px] md:max-w-none leading-relaxed">
-              Aspiring Network and Cloud Engineer
+              {siteConfig.role}
             </p>
           </div>
 
